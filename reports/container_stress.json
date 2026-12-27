@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-12-27T13:38:23+00:00",
+  "limits": {
+    "memory": "512m",
+    "memory-swap": "512m",
+    "cpus": "0.1"
+  },
+  "megapixels": 24.98,
+  "file_mb": {
+    "jpeg_rotated": 1.8,
+    "jpeg_progressive_rotated": 2.3,
+    "png_rgba": 0.5
+  },
+  "alone_s": {
+    "jpeg_rotated": 9.0,
+    "jpeg_progressive_rotated": 10.6,
+    "png_rgba": 10.1
+  },
+  "five_visitors_at_once_s": [
+    11.7,
+    19.3,
+    26.5,
+    38.0,
+    48.1
+  ],
+  "memory_peak_alone_mib": 428,
+  "memory_peak_mib": 443,
+  "oom_kills": 0,
+  "slowest_health_answer_s": 0.24
+}

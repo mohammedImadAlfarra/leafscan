@@ -1,0 +1,19 @@
+# Phase 8 Grad-CAM (DEC-015). Separate from train.yaml so the training config hash is unchanged.
+# Test images only, picked from the saved one-time predictions (reports/eval/test_predictions_C3.csv):
+# no new test metrics, nothing tuned. Field photos are never explained or drawn (DEC-013).
+condition: C3
+checkpoint: models/C3-224-FULL.pt   # must equal the checkpoint evaluated on test (SHA-256 in reports/metrics.json)
+target_layer: bn2       # EfficientNet-B0: BatchNorm+SiLU after conv_head = last spatial feature map
+                        # (1280 x 7 x 7) feeding global_pool; deepest semantics that still have positions
+samples:                # seeded (train.yaml seed), never hand-picked
+  random: 8             # any test image, right or wrong
+  correct: 8
+  wrong: 8              # C3 has 28 wrong test predictions
+overlay_alpha: 0.55     # image weight in the overlay (1 - alpha = heat map weight)
+out_dir: reports/figures/gradcam
+leaf_mask:              # heuristic leaf/background split for the "CAM on leaf" share (DEC-015)
+  color_distance: 40    # RGB distance from the median border colour; chosen on seeded TRAIN images only
+  border_px: 6
+  valid_area: [0.10, 0.90]   # outside this leaf-area fraction the mask is treated as failed (leaf fills frame)
+  check_images: 16      # seeded train images drawn with their mask -> reports/figures/gradcam_leaf_mask_check.png
+sanity_random_model: true    # CAM of a random-weight EfficientNet-B0 vs the trained one (Spearman rank)

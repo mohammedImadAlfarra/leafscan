@@ -1,0 +1,66 @@
+{
+  "model_version": "C3-224-FULL-8940ced55b9e",
+  "image_size": 224,
+  "temperature": 1.220250308037399,
+  "field_check": {
+    "n_photos": 40,
+    "top1_hit_rate": 0.225
+  },
+  "files": {
+    "predict": {
+      "path": "models/C3-224-FULL.onnx",
+      "bytes": 16467266,
+      "sha256": "8940ced55b9e0a5fac6f8051c5c8596c839f3975a4f7a9d7fb1f628f9e8ec027"
+    },
+    "explain": {
+      "path": "models/C3-224-FULL-explain.onnx",
+      "bytes": 16467352,
+      "sha256": "9f995a4bfb1648d348a0997013f7d9379e016e8ed15921bd230951ea20f6a701"
+    },
+    "cam_weights": {
+      "path": "models/C3-224-FULL-cam-weights.npy",
+      "bytes": 194688,
+      "sha256": "3b846964ba71efe36f06b91bfeb26fe05f40cf7c136c905bf568800a2c5b5887"
+    }
+  },
+  "classes": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Blueberry___healthy",
+    "Cherry_(including_sour)___Powdery_mildew",
+    "Cherry_(including_sour)___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Grape___Black_rot",
+    "Grape___Esca_(Black_Measles)",
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+    "Grape___healthy",
+    "Orange___Haunglongbing_(Citrus_greening)",
+    "Peach___Bacterial_spot",
+    "Peach___healthy",
+    "Pepper,_bell___Bacterial_spot",
+    "Pepper,_bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Raspberry___healthy",
+    "Soybean___healthy",
+    "Squash___Powdery_mildew",
+    "Strawberry___Leaf_scorch",
+    "Strawberry___healthy",
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites Two-spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato___Tomato_mosaic_virus",
+    "Tomato___healthy"
+  ]
+}

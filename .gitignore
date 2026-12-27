@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Data, models, experiment tracking (never in Git)
+data/raw/
+data/downloads/
+data/field_samples/*
+!data/field_samples/README.md
+!data/field_samples/manifest.csv
+models/
+mlruns/
+reports/figures/gradcam/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Secrets (QR-09)
+.env
+.env.*
+kaggle.json
+access_token
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+data/processed/image_index.csv
+dist/
+
+# Drive downloads of the Colab MLflow store (C3 artifacts are copied into reports/)
+mlruns-*.zip

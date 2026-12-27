@@ -1,0 +1,11 @@
+# Phase 7 test evaluation (DEC-014). Separate from train.yaml so the training config hash is unchanged.
+# The test split is evaluated ONCE per condition (QR-03); results go to reports/metrics.json.
+conditions: [C0, C1, C3]
+checkpoints:                    # verified with .sha256 and loaded with weights_only=True (QR-07)
+  C1: models/C1-224px-SUBSET0.1-20261212-021226.pt
+  C3: models/C3-224-FULL.pt
+ece_bins: 15                    # equal-width confidence bins for ECE and the reliability diagram
+top_confused_pairs: 10
+temperature_scaling: [C3]       # T fitted on validation only, never on test or field
+batch_size: 64
+num_workers: 4

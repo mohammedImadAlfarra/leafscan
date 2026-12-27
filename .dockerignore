@@ -1,0 +1,11 @@
+# Allow-list: everything is excluded unless named here, so data, .git and secrets never reach a build.
+*
+!app/*.py
+!src/leafscan/*.py
+!configs/app.yaml
+!configs/serving.json
+!scripts/fetch_models.py
+!requirements-serve.txt
+!models/C3-224-FULL.onnx
+!models/C3-224-FULL-explain.onnx
+!models/C3-224-FULL-cam-weights.npy

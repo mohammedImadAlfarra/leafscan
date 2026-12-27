@@ -1,0 +1,97 @@
+{
+  "split": "validation",
+  "n_images": 8155,
+  "targets": {
+    "max_drop": 0.01,
+    "min_size_ratio": 3.0,
+    "min_p95_speedup": 1.5
+  },
+  "variants": {
+    "pytorch": {
+      "accuracy": 0.9976701410177805,
+      "macro_f1": 0.9965775111227089,
+      "agreement_with_pytorch": 1.0,
+      "max_abs_logit_diff_vs_pytorch": 0.0,
+      "bytes": 16523697,
+      "p95_ms": {
+        "1_thread": 23.535230949914876,
+        "default_threads": 14.801056050032457
+      }
+    },
+    "fp32": {
+      "accuracy": 0.9976701410177805,
+      "macro_f1": 0.9965775111227089,
+      "agreement_with_pytorch": 1.0,
+      "max_abs_logit_diff_vs_pytorch": 0.00018478929996490479,
+      "bytes": 16715728,
+      "p95_ms": {
+        "1_thread": 12.216984149927157,
+        "default_threads": 7.053007699983027
+      }
+    },
+    "int8_dynamic": {
+      "accuracy": 0.027835683629675045,
+      "macro_f1": 0.012322176448295911,
+      "agreement_with_pytorch": 0.027958307786633968,
+      "max_abs_logit_diff_vs_pytorch": 34.91260528564453,
+      "bytes": 4605252,
+      "p95_ms": {
+        "1_thread": 78.42070865008282,
+        "default_threads": 135.3800824999098
+      }
+    },
+    "int8_static": {
+      "accuracy": 0.7001839362354384,
+      "macro_f1": 0.6487052069899528,
+      "agreement_with_pytorch": 0.7001839362354384,
+      "max_abs_logit_diff_vs_pytorch": 27.34330177307129,
+      "bytes": 5244913,
+      "p95_ms": {
+        "1_thread": 11.254504899920903,
+        "default_threads": 8.781963850128705
+      }
+    }
+  },
+  "target_checks": {
+    "int8_dynamic": {
+      "vs_onnx_fp32": {
+        "accuracy_within_1_point": false,
+        "macro_f1_within_1_point": false,
+        "size_ratio": true,
+        "p95_speedup_1_thread": false,
+        "p95_speedup_default_threads": false,
+        "all": false
+      },
+      "vs_pytorch": {
+        "accuracy_within_1_point": false,
+        "macro_f1_within_1_point": false,
+        "size_ratio": true,
+        "p95_speedup_1_thread": false,
+        "p95_speedup_default_threads": false,
+        "all": false
+      }
+    },
+    "int8_static": {
+      "vs_onnx_fp32": {
+        "accuracy_within_1_point": false,
+        "macro_f1_within_1_point": false,
+        "size_ratio": true,
+        "p95_speedup_1_thread": false,
+        "p95_speedup_default_threads": false,
+        "all": false
+      },
+      "vs_pytorch": {
+        "accuracy_within_1_point": false,
+        "macro_f1_within_1_point": false,
+        "size_ratio": true,
+        "p95_speedup_1_thread": true,
+        "p95_speedup_default_threads": true,
+        "all": false
+      }
+    }
+  },
+  "serving": {
+    "variant": "fp32",
+    "path": "models/C3-224-FULL.onnx"
+  }
+}

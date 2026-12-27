@@ -1,0 +1,11 @@
+# Direct dependencies of the container only: no PyTorch, training or export packages (DEC-018).
+# Lock with: make lock. Versions are constrained to requirements.txt, so tests and container agree.
+-c requirements.txt
+numpy
+PyYAML
+Pillow
+onnxruntime
+gradio
+fastapi
+uvicorn
+python-multipart

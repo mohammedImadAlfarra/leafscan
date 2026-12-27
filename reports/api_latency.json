@@ -1,0 +1,35 @@
+{
+  "date_utc": "2026-12-27T13:43:54+00:00",
+  "machine": {
+    "cpu_model": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "logical_cores": 12,
+    "physical_cores": 6,
+    "scaling_governor": "powersave"
+  },
+  "protocol": "localhost HTTP, one request at a time, default threads",
+  "model_version": "C3-224-FULL-8940ced55b9e",
+  "model_version_note": "measured with C3-224-FULL-e5ecb4c272a5; same weights and outputs, debug text removed later (DEC-020)",
+  "target_p95_ms": 300.0,
+  "results": {
+    "plantvillage_256px": {
+      "p50_ms": 11.41483999981574,
+      "p95_ms": 16.468918550890518,
+      "mean_ms": 12.171665324967762,
+      "min_ms": 10.578344999885303,
+      "runs": 200,
+      "warmup": 20,
+      "mean_file_kb": 22.6722,
+      "meets_target": true
+    },
+    "phone_like_12mp": {
+      "p50_ms": 139.78441450035461,
+      "p95_ms": 150.31773995096955,
+      "mean_ms": 130.72158535002018,
+      "min_ms": 105.93140299897641,
+      "runs": 200,
+      "warmup": 20,
+      "mean_file_kb": 963.5406999999999,
+      "meets_target": true
+    }
+  }
+}

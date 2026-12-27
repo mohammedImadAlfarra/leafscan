@@ -1,0 +1,163 @@
+"""Lab-vs-field check (Phase 7, D-04, DEC-013) -> reports/field_check.{json,md}.
+
+C3 predicts each field photo through the shared ``inference.preprocess`` (QR-04). Nothing is fitted
+here: the temperature comes from the validation fit in ``reports/metrics.json``. Each photo must
+match its SHA-256 in ``manifest.csv``. Run once; a second run is refused. Only numbers and file ids
+are written: no field photo is ever drawn or copied (DEC-013).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import torch
+from PIL import Image
+
+from leafscan.config import load_config
+from leafscan.data import sha256_file
+from leafscan.evaluate import softmax
+from leafscan.inference import preprocess
+from leafscan.model import model_from_checkpoint, sha256_bytes
+
+
+def crop(name: str) -> str:
+    return name.split("___")[0]
+
+
+def rate(flags: list[bool]) -> float:
+    return float(np.mean(flags)) if flags else float("nan")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", default="configs/train.yaml")
+    parser.add_argument("--condition", default="C3")
+    args = parser.parse_args()
+    cfg = load_config(args.config)
+    reports, field_dir, cond = cfg.paths.reports_dir, cfg.paths.field_dir, args.condition
+    out_json = reports / "field_check.json"
+    if out_json.exists():
+        raise RuntimeError(f"{out_json} exists: the field check is run once")
+
+    test = json.loads((reports / "metrics.json").read_text())[cond]
+    ckpt = Path(test["checkpoint"])
+    if sha256_bytes(ckpt) != test["checkpoint_sha256"]:
+        raise RuntimeError("checkpoint differs from the one evaluated on test")
+    model, meta = model_from_checkpoint(ckpt)  # checksum + weights_only (QR-07)
+    classes: list[str] = meta["classes"]
+    temperature = float(test["temperature_scaling"]["temperature"])
+
+    rows: list[dict[str, Any]] = []
+    for item in csv.DictReader((field_dir / "manifest.csv").open()):
+        path = field_dir / item["file"]
+        if sha256_file(path) != item["sha256"]:
+            raise ValueError(f"{path} does not match manifest.csv")
+        with Image.open(path) as img:
+            x = torch.from_numpy(preprocess(img, meta["image_size"])[None])
+        with torch.no_grad():
+            logits = model(x).numpy()
+        p_raw, p_cal = softmax(logits)[0], softmax(logits, temperature)[0]
+        top3 = [classes[j] for j in np.argsort(-p_raw)[:3]]
+        rows.append(
+            {
+                "file": item["file"],
+                "label": item["label"],
+                "predicted": top3[0],
+                "confidence": float(p_raw.max()),
+                "confidence_calibrated": float(p_cal.max()),
+                "top1": top3[0] == item["label"],
+                "top3": item["label"] in top3,
+                "crop_correct": crop(top3[0]) == crop(item["label"]),
+                "top3_classes": top3,
+                "visible_mark": item["visible_mark"] != "none seen",
+            }
+        )
+
+    summary = summarize(rows, test, temperature)
+    out_json.write_text(json.dumps({"summary": summary, "photos": rows}, indent=2) + "\n")
+    write_markdown(reports / "field_check.md", summary, rows)
+    print(json.dumps(summary, indent=2))
+
+
+def summarize(
+    rows: list[dict[str, Any]], test: dict[str, Any], temperature: float
+) -> dict[str, Any]:
+    right = [r["confidence_calibrated"] for r in rows if r["top1"]]
+    wrong = [r["confidence_calibrated"] for r in rows if not r["top1"]]
+    marked = [r for r in rows if r["visible_mark"]]
+    clean = [r for r in rows if not r["visible_mark"]]
+    return {
+        "checkpoint": test["checkpoint"],
+        "checkpoint_sha256": test["checkpoint_sha256"],
+        "n_photos": len(rows),
+        "n_classes": len({r["label"] for r in rows}),
+        "top1_hit_rate": rate([r["top1"] for r in rows]),
+        "top3_hit_rate": rate([r["top3"] for r in rows]),
+        "crop_hit_rate": rate([r["crop_correct"] for r in rows]),
+        "top1_hits": sum(r["top1"] for r in rows),
+        "top3_hits": sum(r["top3"] for r in rows),
+        "crop_hits": sum(r["crop_correct"] for r in rows),
+        "test_accuracy": test["accuracy"],
+        "test_macro_f1": test["macro_f1"],
+        "temperature": temperature,
+        "mean_calibrated_confidence_correct": rate(right) if right else None,
+        "mean_calibrated_confidence_wrong": rate(wrong) if wrong else None,
+        "top1_hit_rate_with_visible_mark": rate([r["top1"] for r in marked]),
+        "top1_hit_rate_without_visible_mark": rate([r["top1"] for r in clean]),
+        "n_with_visible_mark": len(marked),
+    }
+
+
+def write_markdown(path: Path, s: dict[str, Any], rows: list[dict[str, Any]]) -> None:
+    def pct(v: float) -> str:
+        return f"{100 * v:.1f} %"
+
+    n = s["n_photos"]
+    lines = [
+        "# Field check: lab vs field (C3)",
+        "",
+        "Generated by `scripts/field_check.py` from `reports/field_check.json`. Photos: "
+        "`data/field_samples/README.md` (PlantDoc; kept local, never shown, DEC-013). "
+        "The photos were never used for training, tuning or fitting; the temperature comes "
+        "from the validation fit.",
+        "",
+        "| Metric | Field photos | Lab test split |",
+        "|---|---|---|",
+        f"| Images | {s['n_photos']} ({s['n_classes']} classes) | see `reports/metrics.json` |",
+        f"| Top-1 hit rate | {pct(s['top1_hit_rate'])} ({s['top1_hits']}/{s['n_photos']}) "
+        f"| accuracy {pct(s['test_accuracy'])}, macro-F1 {s['test_macro_f1']:.4f} |",
+        f"| Top-3 hit rate | {pct(s['top3_hit_rate'])} ({s['top3_hits']}/{n}) | n/a |",
+        f"| Crop correct (top-1) | {pct(s['crop_hit_rate'])} ({s['crop_hits']}/{n}) | n/a |",
+        "",
+        f"Mean calibrated confidence (T = {s['temperature']:.3f}): correct "
+        f"{fmt(s['mean_calibrated_confidence_correct'])}, "
+        f"wrong {fmt(s['mean_calibrated_confidence_wrong'])}. "
+        f"Top-1 with a visible mark: {pct(s['top1_hit_rate_with_visible_mark'])} "
+        f"({s['n_with_visible_mark']} photos); "
+        f"without: {pct(s['top1_hit_rate_without_visible_mark'])}.",
+        "",
+        "## Per photo",
+        "",
+        "| File | True | Predicted | Calibrated conf. | Top-1 | Top-3 |",
+        "|---|---|---|---|---|---|",
+    ]
+    lines += [
+        f"| {r['file'].removesuffix('.jpg')} | `{r['label']}` | `{r['predicted']}` "
+        f"| {r['confidence_calibrated']:.2f} | {'yes' if r['top1'] else 'no'} "
+        f"| {'yes' if r['top3'] else 'no'} |"
+        for r in rows
+    ]
+    path.write_text("\n".join(lines) + "\n")
+
+
+def fmt(v: float | None) -> str:
+    return "n/a" if v is None else f"{v:.2f}"
+
+
+if __name__ == "__main__":
+    main()

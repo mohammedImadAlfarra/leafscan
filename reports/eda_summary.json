@@ -1,0 +1,52 @@
+{
+  "kept_images": 54283,
+  "classes": 38,
+  "class_counts": {
+    "min": [
+      "Potato___healthy",
+      152
+    ],
+    "max": [
+      "Orange___Haunglongbing_(Citrus_greening)",
+      5507
+    ],
+    "imbalance_ratio": 36.2,
+    "median": 1092
+  },
+  "crops": 14,
+  "healthy_vs_diseased": {
+    "diseased": 39213,
+    "healthy": 15070
+  },
+  "crops_without_healthy_class": [
+    "Orange",
+    "Squash"
+  ],
+  "background_only": {
+    "features": "border mean+std RGB (6)",
+    "classifier": "nearest centroid",
+    "accuracy": 0.207,
+    "macro_recall": 0.171,
+    "chance_uniform": 0.026,
+    "majority_class_rate": 0.101
+  },
+  "dataset_mean_rgb": [
+    0.466,
+    0.489,
+    0.41
+  ],
+  "dataset_std_of_image_means": [
+    0.079,
+    0.079,
+    0.091
+  ],
+  "group_size_counts": {
+    "1": 53213,
+    "2": 407,
+    "3": 41,
+    "4": 18,
+    "5": 7,
+    "6": 2,
+    "7": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "run_name": "C0-224px-FULL-20261212-021213",
+  "condition": "C0",
+  "majority_class": "Orange___Haunglongbing_(Citrus_greening)",
+  "val_accuracy": 0.10128755364806867,
+  "val_macro_f1": 0.004840628461254461
+}

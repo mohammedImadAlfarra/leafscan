@@ -1,0 +1,40 @@
+[project]
+name = "leafscan"
+version = "0.1.0"
+description = "Explainable plant disease detection, optimized for CPU"
+requires-python = ">=3.11,<3.12"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "albumentations.*", "imagehash.*", "cv2.*", "sklearn.*", "scipy.*", "timm.*", "mlflow.*", "pytorch_grad_cam.*", "onnxruntime.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["slow: long-running tests excluded from default CI"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src/leafscan"]
+branch = true

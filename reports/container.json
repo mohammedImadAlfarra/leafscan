@@ -1,0 +1,40 @@
+{
+  "date_utc": "2026-12-27T13:38:44+00:00",
+  "machine": {
+    "cpu_model": "AMD Ryzen 5 5625U with Radeon Graphics",
+    "logical_cores": 12,
+    "physical_cores": 6,
+    "scaling_governor": "powersave"
+  },
+  "limits": {
+    "memory": "512m",
+    "memory-swap": "512m",
+    "cpus": "0.1"
+  },
+  "protocol": "real HTTP to the demo, one visitor at a time: upload + analyze + heat map",
+  "image_mb": 218,
+  "startup_s": 42.3,
+  "first_page_s": 0.15,
+  "memory_after_start_mib": 167,
+  "memory_peak_after_20_predictions": {
+    "program_mib": 305,
+    "with_file_cache_mib": 316
+  },
+  "memory_peak_whole_run_mib": 307,
+  "oom_kills": 0,
+  "docker_health": "healthy",
+  "plantvillage_256px": {
+    "n": 40,
+    "p50_s": 1.0,
+    "p95_s": 1.22,
+    "max_s": 2.0
+  },
+  "phone_like_12mp": {
+    "n": 10,
+    "p50_s": 5.07,
+    "p95_s": 5.9,
+    "max_s": 5.9
+  },
+  "slowest_health_answer_s": 0.12,
+  "health_answers_within_5s": true
+}

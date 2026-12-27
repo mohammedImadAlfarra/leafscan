@@ -1,0 +1,38 @@
+{
+  "split": "validation",
+  "n_images": 8155,
+  "date": "2026-12-27",
+  "note": "Diagnosis run once with an uncommitted script; settings below are complete. Latency is not reported here (see reports/benchmark.json).",
+  "common": {
+    "source": "models/C3-224-FULL.onnx after onnxruntime quant_pre_process",
+    "weight_type": "QInt8"
+  },
+  "variants": {
+    "dynamic_gemm_matmul_only": {
+      "settings": {
+        "function": "quantize_dynamic",
+        "op_types_to_quantize": [
+          "Gemm",
+          "MatMul"
+        ]
+      },
+      "accuracy": 0.9976701410177805,
+      "macro_f1": 0.9965775111227089,
+      "bytes": 16570169
+    },
+    "static_percentile": {
+      "settings": {
+        "function": "quantize_static",
+        "quant_format": "QDQ",
+        "activation_type": "QUInt8",
+        "per_channel": true,
+        "calibrate_method": "Percentile",
+        "percentile": 99.999,
+        "calibration": "300 seeded train images (seed 42), CalibStridedMinMax=50"
+      },
+      "accuracy": 0.9386879215205396,
+      "macro_f1": 0.9326860077839124,
+      "bytes": 5244932
+    }
+  }
+}

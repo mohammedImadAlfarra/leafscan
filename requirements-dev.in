@@ -1,0 +1,12 @@
+# Direct dev dependencies (DEC-002). Lock with: make lock
+-c requirements.txt
+ruff==0.17.7
+mypy==2.4.1
+pytest==9.2.0
+pytest-cov==7.1.0
+types-PyYAML==6.0.12.20261206
+kaggle==2.2.5
+six==1.17.0  # undeclared runtime import of kaggle 2.2.5
+nbconvert==7.18.0
+nbformat==5.11.1
+ipykernel==7.4.0

@@ -1,0 +1,63 @@
+# Field-check photos (Phase 7, D-04, DEC-013). Separate from train.yaml so the training config and its hash
+# (checkpoints, --resume) do not depend on the evaluation photo list. Lab-vs-field check only: NEVER train,
+# tune or fit on these photos, and never publish them (only aggregate numbers).
+source: "PlantDoc (Singh et al., CoDS-COMAD 2020), doi:10.1145/3371158.3371196"
+repo: pratikkayal/PlantDoc-Dataset
+commit: 5467f6012d78d1c446145d5f582da6096f852ae8   # pinned: same files on every run (QR-01)
+folder: test
+license: CC BY 4.0           # dataset license; per-image original rights unverified (DEC-013)
+image_license_note: "Distributed in PlantDoc under CC BY 4.0; original rights of this photo unverified (internet-scraped)"
+license_url: https://github.com/pratikkayal/PlantDoc-Dataset/blob/5467f6012d78d1c446145d5f582da6096f852ae8/LICENSE.txt
+n_total: 40
+max_per_class: 2
+max_bytes: 20000000         # per downloaded file
+exclude:                    # not a single leaf photo -> replaced by the next seeded pick of its class
+  "test/Tomato Early blight leaf/039b47d574bc4bb8a14259a1cd96a741.jpg": "slide collage with text; caption says Septoria and Early blight together"
+visible_marks:              # visual check of all 40 photos, 2026-12-13; a mark = third-party rights claim
+  "test/Apple leaf/4120978-single-green-leaf-of-apple-tree.jpg": "faint Colourbox watermark"
+  "test/Bell_pepper leaf/e33155.jpg": "text: copyright Silver_Fox 2011, davesgarden.com, unauthorized use prohibited"
+  "test/Cherry leaf/three-vibrant-leaves-bird-cherry-tree-13905898.jpg": "Dreamstime watermark and footer"
+  "test/Corn rust leaf/0796.47southrust.jpg": "credit: (c) Gary Munkvold"
+  "test/Peach leaf/00pe.jpg": "website banner text over the photo"
+  "test/Potato leaf early blight/earlyblightpotato.jpg": "credit: S. Rideout"
+  "test/Raspberry leaf/depositphotos_1323551-stock-photo-raspberry-leaves.jpg": "faint stock watermark pattern"
+  "test/Squash Powdery mildew leaf/powdery-mildew-erysiphe-plantani-on-young-sycamore-leaves-b774tm.jpg": "Alamy watermark and footer"
+  "test/Strawberry leaf/strawberry-leaves-isolated-white-17473157.jpg": "Dreamstime watermark and side strip"
+  "test/Tomato leaf bacterial spot/tomato_V8.jpg": "credit: S. Vann"
+  "test/Tomato leaf late blight/E%29Tomato-late-blight-foliar.jpg": "credit: (c) T.A. Zitter"
+  "test/Apple leaf/apple-leaf-14319997.jpg": "Dreamstime watermark and footer"
+  "test/Potato leaf early blight/potato-blight-phytophthora-infestans-close-up-of-upper-surface-of-BMMRXC.jpg": "Alamy watermark and footer"
+  "test/Tomato Early blight leaf/1234080-Early-Blight.jpg": "image id UGA1234080"
+  "test/Corn rust leaf/80104747.jpg": "credit: (c) Nigel Cattlin / FLPA / Minden Pictures"
+  "test/Strawberry leaf/strawberry-leaves-isolated-white-34722259.jpg": "Dreamstime watermark and footer"
+  "test/Blueberry leaf/stock-photo-two-sides-of-blueberry-leaf-isolated-on-white-15582232.jpg": "Shutterstock watermark and footer"
+  "test/Peach leaf/peach-leaf-10223898.jpg": "Dreamstime watermark and side strip"
+  "test/Soyabean leaf/Soybean%20edamame%20leaf1.JPG.jpg": "photographer label in the image"
+label_map:                  # PlantDoc folder -> PlantVillage class. Excluded: "Bell_pepper leaf spot" (generic
+  # "leaf spot"; PlantVillage has only bacterial spot for pepper, so the true class is unknown).
+  "Apple Scab Leaf": Apple___Apple_scab
+  "Apple leaf": Apple___healthy
+  "Apple rust leaf": Apple___Cedar_apple_rust          # assumed: PlantVillage's only apple rust
+  "Bell_pepper leaf": Pepper,_bell___healthy
+  "Blueberry leaf": Blueberry___healthy
+  "Cherry leaf": Cherry_(including_sour)___healthy
+  "Corn Gray leaf spot": Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  "Corn leaf blight": Corn_(maize)___Northern_Leaf_Blight   # assumed: PlantVillage's only corn blight
+  "Corn rust leaf": Corn_(maize)___Common_rust_
+  "Peach leaf": Peach___healthy
+  "Potato leaf early blight": Potato___Early_blight
+  "Potato leaf late blight": Potato___Late_blight
+  "Raspberry leaf": Raspberry___healthy
+  "Soyabean leaf": Soybean___healthy
+  "Squash Powdery mildew leaf": Squash___Powdery_mildew
+  "Strawberry leaf": Strawberry___healthy
+  "Tomato Early blight leaf": Tomato___Early_blight
+  "Tomato Septoria leaf spot": Tomato___Septoria_leaf_spot
+  "Tomato leaf": Tomato___healthy
+  "Tomato leaf bacterial spot": Tomato___Bacterial_spot
+  "Tomato leaf late blight": Tomato___Late_blight
+  "Tomato leaf mosaic virus": Tomato___Tomato_mosaic_virus
+  "Tomato leaf yellow virus": Tomato___Tomato_Yellow_Leaf_Curl_Virus   # assumed: the yellow virus in PlantVillage
+  "Tomato mold leaf": Tomato___Leaf_Mold
+  "grape leaf": Grape___healthy
+  "grape leaf black rot": Grape___Black_rot

@@ -1,0 +1,59 @@
+# Single run configuration (QR-01). Values are filled phase by phase; open decisions stay null until decided.
+seed: 42
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  field_dir: data/field_samples
+  models_dir: models
+  reports_dir: reports
+data:
+  kaggle_dataset: mohitsingh1804/plantvillage   # D-01 = Kaggle (DEC-006)
+  download_dir: data/downloads                  # zip cache, git-ignored
+  num_classes: 38
+  image_exts: [".jpg", ".jpeg", ".png"]
+quality:                      # Phase 2 (DEC-007)
+  phash_size: 16              # 16x16 DCT -> 256-bit pHash (64-bit gave false matches at distance 2)
+  near_dup_max_distance: 48   # same-label Hamming distance; 52+ chains different leaves into big groups
+  workers: 8
+  manual_exclude:
+    - path: "data/raw/Pepper,_bell___healthy/42f083e2-272d-4f83-ad9a-573ee90e50ec___Screen Shot 2015-05-06 at 4.01.13 PM.png"
+      reason: "mislabelled: field photo of a diseased pepper fruit in a healthy-leaf class (RGBA screenshot)"
+split:                        # Phase 3 (DEC-009)
+  ratios: {train: 0.70, val: 0.15, test: 0.15}
+  frozen_test_hash_file: tests/data/frozen_test_manifest.sha256
+input:                        # Phase 4 (DEC-010)
+  image_size: 224             # D-02 decided (DEC-011): best val macro-F1, latency far under budget
+augment:                      # train only (QR-02); each item simulates a real variation
+  crop_scale: [0.7, 1.0]      # camera distance / framing
+  crop_ratio: [0.9, 1.1]      # slight aspect change
+  rotate_limit: 30            # leaf orientation (degrees); corners filled by edge replication
+  brightness: 0.3             # lighting; also weakens the background-colour shortcut (EDA)
+  contrast: 0.3
+  saturation: 0.3
+  hue: 0.05                   # small: disease colour is a real signal
+  color_p: 0.8
+  blur_p: 0.1                 # slight focus blur
+loader:
+  batch_size: 32
+  num_workers: 4
+train:                        # Phase 5 (DEC-011)
+  conditions:
+    # trainable_blocks: 0 = head only (frozen backbone); N = last N backbone stages; -1 = all
+    C0: {backbone: null}                                             # majority class, no training
+    C1: {backbone: mobilenetv3_small_100, trainable_blocks: 0}       # head only, CPU SUBSET
+    C2: {backbone: efficientnet_b0, trainable_blocks: 0}             # head only, FULL (Colab)
+    C3:                                                              # D-03 decided (DEC-012)
+      backbone: efficientnet_b0
+      trainable_blocks: -1    # D-03: full unfreeze after the head warm-up
+      head_warmup_epochs: 2   # D-03: head-only epochs first, so random head gradients do not hit the backbone
+      backbone_lr_mult: 0.1   # D-03: backbone LR = lr x this (discriminative LR)
+      epochs: 12              # D-03: overrides train.epochs; best checkpoint kept by val macro-F1
+  epochs: 15
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_epochs: 1
+  early_stopping_patience: 4  # epochs without val macro-F1 improvement
+  min_delta: 0.001
+mlflow:
+  tracking_uri: sqlite:///mlruns/mlflow.db
+  artifact_root: mlruns/artifacts

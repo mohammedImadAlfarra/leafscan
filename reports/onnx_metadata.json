@@ -1,0 +1,39 @@
+{
+  "removed": "pkg.torch.onnx.stack_trace",
+  "split": "validation",
+  "n_images": 500,
+  "files": {
+    "predict": {
+      "path": "models/C3-224-FULL.onnx",
+      "stack_traces_removed": 239,
+      "bytes_before": 16715728,
+      "bytes_after": 16467266,
+      "sha256_before": "e5ecb4c272a5ff48e81b8fe976e7d59c546cfda87f6381e531d3b2dba2283d57",
+      "sha256_after": "8940ced55b9e0a5fac6f8051c5c8596c839f3975a4f7a9d7fb1f628f9e8ec027",
+      "n_weight_tensors": 167,
+      "weights_sha256": "ba33346dd1457a4655e1bdb72e0acaf5f0a3a27ff7ea441df214924b585fecd0",
+      "outputs_per_image": 1,
+      "max_abs_diff": 0.0,
+      "weights_byte_identical": true,
+      "rest_of_file_identical": true,
+      "outputs_bit_identical": true,
+      "no_local_path": true
+    },
+    "explain": {
+      "path": "models/C3-224-FULL-explain.onnx",
+      "stack_traces_removed": 239,
+      "bytes_before": 16715814,
+      "bytes_after": 16467352,
+      "sha256_before": "c9223032d9015fb08157ac72e7bbd5196b16197df8b068abac9a5f0f0ef27978",
+      "sha256_after": "9f995a4bfb1648d348a0997013f7d9379e016e8ed15921bd230951ea20f6a701",
+      "n_weight_tensors": 167,
+      "weights_sha256": "ba33346dd1457a4655e1bdb72e0acaf5f0a3a27ff7ea441df214924b585fecd0",
+      "outputs_per_image": 2,
+      "max_abs_diff": 0.0,
+      "weights_byte_identical": true,
+      "rest_of_file_identical": true,
+      "outputs_bit_identical": true,
+      "no_local_path": true
+    }
+  }
+}

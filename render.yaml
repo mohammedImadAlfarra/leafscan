@@ -1,0 +1,13 @@
+# Render Blueprint for the public demo (DEC-018). A plan only: nothing is deployed yet.
+# Field names: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: leafscan
+    runtime: docker
+    plan: free                  # must stay: without it Render picks a paid plan
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: "off"    # deploy by hand
+    envVars:
+      - key: MODEL_BASE_URL     # Render passes it to the Docker build
+        sync: false             # asked for once in the dashboard: the GitHub Release download URL

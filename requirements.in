@@ -1,0 +1,21 @@
+# Direct runtime dependencies (DEC-002). Lock with: make lock
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu  # required by timm
+numpy==2.4.6
+PyYAML==6.0.4
+Pillow==13.0.0
+ImageHash==4.3.2
+matplotlib==3.11.2
+albumentations==2.0.8  # last MIT release; successor AlbumentationsX is AGPL
+timm==1.0.32
+scikit-learn==1.9.1  # 1.10 needs Python 3.12
+mlflow==3.18.1
+grad-cam==1.5.7  # pytorch-grad-cam; MIT; uses opencv-python-headless
+onnx==1.24.0           # ONNX export + checker; Apache-2.0
+onnxruntime==1.32.0    # CPU inference + INT8 quantization; MIT
+onnxscript==0.7.2      # required by torch.onnx.export(dynamo=True), the default exporter in torch 2.15; MIT
+fastapi==0.168.0         # REST API; MIT; already locked through mlflow
+uvicorn==0.56.0          # ASGI server for the API; BSD-3; already locked through mlflow
+python-multipart==0.0.34 # file uploads in FastAPI; Apache-2.0; already locked
+gradio==6.34.0           # demo app; Apache-2.0

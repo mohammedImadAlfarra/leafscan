@@ -1,0 +1,54 @@
+{
+  "parity_fp32": {
+    "n_images": 10,
+    "max_abs_diff": 1.8596649169921875e-05,
+    "tolerance": 0.0001,
+    "passed": true,
+    "same_top1": 10,
+    "images": [
+      "data/raw/Strawberry___Leaf_scorch/5e4669c3-c980-4fb7-84ee-c2b92f55ac3d___RS_L.Scorch 1178.JPG",
+      "data/raw/Cherry_(including_sour)___healthy/68851b6b-4572-4d7f-8df8-5c0e24479d4d___JR_HL 9461.JPG",
+      "data/raw/Apple___Cedar_apple_rust/7c4829bb-fb00-42fc-b19f-1fc057aa61c3___FREC_C.Rust 9986.JPG",
+      "data/raw/Tomato___Late_blight/a1f7a744-1d30-4343-992c-b1521d924094___GHLB2 Leaf 8563.JPG",
+      "data/raw/Orange___Haunglongbing_(Citrus_greening)/1ba773d7-e432-4559-90cc-8b008112367e___CREC_HLB 5463.JPG",
+      "data/raw/Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/503c6f7c-c249-4be7-8d75-b205f0f99c30___FAM_L.Blight 4641.JPG",
+      "data/raw/Grape___Esca_(Black_Measles)/51c2df9a-98c8-46a1-a174-01a379b0db21___FAM_B.Msls 1076.JPG",
+      "data/raw/Corn_(maize)___Common_rust_/RS_Rust 2082.JPG",
+      "data/raw/Tomato___Late_blight/7eb30afe-7975-487a-8dd2-bf72634967a8___GHLB2ES Leaf 136.1.JPG",
+      "data/raw/Cherry_(including_sour)___Powdery_mildew/e62db0eb-95cf-4470-87b8-25e046323c79___FREC_Pwd.M 4766.JPG"
+    ]
+  },
+  "checkpoint": {
+    "path": "models/C3-224-FULL.pt",
+    "sha256": "22632e0d72cb2a20dfd4d5b499c8db3bfea1e1025ee0c413a99f95fe61fa6da6"
+  },
+  "opset": 18,
+  "versions": {
+    "python": "3.11.17",
+    "torch": "2.15.0+cpu",
+    "onnx": "1.24.0",
+    "onnxruntime": "1.32.0"
+  },
+  "files": {
+    "fp32": {
+      "path": "models/C3-224-FULL.onnx",
+      "bytes": 16467266,
+      "sha256": "8940ced55b9e0a5fac6f8051c5c8596c839f3975a4f7a9d7fb1f628f9e8ec027"
+    },
+    "int8_dynamic": {
+      "path": "models/C3-224-FULL-int8-dynamic.onnx",
+      "bytes": 4605252,
+      "sha256": "0e6cef36500372f8c0db8cb41f87de3be72c3dc35b490736faa046d72e9c2160"
+    },
+    "int8_static": {
+      "path": "models/C3-224-FULL-int8-static.onnx",
+      "bytes": 5244913,
+      "sha256": "f45c9899a68ff04725fe1fb7124c3a3eff94d0619a80cb51f8a91e5b9c775361"
+    }
+  },
+  "static_calibration": {
+    "source": "train",
+    "n_images": 300,
+    "seed": 42
+  }
+}

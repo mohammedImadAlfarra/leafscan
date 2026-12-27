@@ -1,0 +1,21 @@
+# Phase 9 export and quantization (DEC-016). Separate from train.yaml so the training config hash is unchanged.
+checkpoint: models/C3-224-FULL.pt   # must equal the checkpoint evaluated on test (SHA-256 in reports/metrics.json)
+opset: 18
+parity_images: 10                   # seeded VALIDATION images (QR-05-01: max |diff| < 1e-4 on logits)
+outputs:
+  fp32: models/C3-224-FULL.onnx
+  int8_dynamic: models/C3-224-FULL-int8-dynamic.onnx
+  int8_static: models/C3-224-FULL-int8-static.onnx
+static_calibration_images: 300      # seeded TRAIN images only (only if dynamic misses a target)
+benchmark:                          # QR-10 (DEC-016)
+  inputs: 20                        # seeded VALIDATION images, batch 1, cycled
+  warmup: 20                        # untimed
+  runs: 200                         # timed (QR-10 needs >= 100)
+  threads: [1, default]             # single thread and the library default
+  repeats: 7                        # interleaved rounds; median and range of p50/p95 reported
+targets:                            # set before the work, unchanged (DEC-016): INT8 is served only if ALL hold
+  max_drop: 0.01                    # accuracy and macro-F1 within 1 point (validation for selection)
+  min_size_ratio: 3.0
+  min_p95_speedup: 1.5              # in BOTH thread settings
+selection_baseline: fp32            # INT8 must beat what it would replace (ONNX fp32); PyTorch also reported
+eval_batch: 64
