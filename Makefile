@@ -24,7 +24,7 @@ setup-serve:  ## Small install for the demo and the API only (no PyTorch)
 lock:  ## Re-pin requirements*.txt from requirements*.in
 	uv pip compile requirements.in -o requirements.txt --python-version 3.11 --emit-index-url $(IDX)
 	uv pip compile requirements-serve.in -o requirements-serve.txt --python-version 3.11 --python-platform x86_64-manylinux_2_28 --generate-hashes $(IDX)
-	uv pip compile requirements-dev.in -o requirements-dev.txt --python-version 3.11 --emit-index-url $(IDX)
+	uv pip compile requirements-dev.in -o requirements-dev.txt --python-version 3.11 $(IDX)
 
 lint:  ## ruff lint + format check
 	$(VENV)/bin/ruff check .

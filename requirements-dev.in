@@ -1,5 +1,6 @@
 # Direct dev dependencies (DEC-002). Lock with: make lock
 -c requirements.txt
+# No --emit-index-url for this lock: with pip, an --index-url line here would cancel the PyTorch index of requirements.txt.
 ruff==0.17.7
 mypy==2.4.1
 pytest==9.2.0

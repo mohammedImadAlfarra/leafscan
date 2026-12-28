@@ -73,4 +73,5 @@ run. Render's CPU is a different machine, so its times will differ; memory use s
 
 Three jobs on every push and pull request: ruff + mypy + pytest, gitleaks on the full history, and an image build with a
 smoke test of the demo and the API. No job needs the dataset or the real model: the image job uses stand-in files with random
-weights. All steps passed locally from a clean clone before publishing.
+weights.
+The first run on GitHub failed while installing packages, a problem the local checks (`uv`) had missed: with `pip`, the `--index-url` line in `requirements-dev.txt` cancelled the PyTorch index. That line is gone.
