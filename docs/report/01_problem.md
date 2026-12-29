@@ -6,5 +6,5 @@ can support (not replace) a diagnosis. LeafScan targets that use case under real
 on an ordinary CPU, and its evaluation must say honestly how much of the lab accuracy survives on real field photos.
 
 Scope: classification of 38 crop/disease classes with transfer learning, Grad-CAM explanations,
-calibrated confidence, fp32 ONNX inference on CPU (INT8 was measured and rejected, section 7), a Gradio demo and a REST API (not online yet). Not in scope: detection or
+calibrated confidence, fp32 ONNX inference on CPU (INT8 was measured and rejected, section 7), a Gradio demo ([online](https://leafscan-wwth.onrender.com)) and a REST API (run locally). Not in scope: detection or
 segmentation, training from scratch, a mobile app, collecting a new labelled dataset.

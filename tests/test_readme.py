@@ -27,7 +27,7 @@ def test_qr08_01_a_changed_or_new_number_is_caught() -> None:
 def test_qr08_field_result_is_shown_before_the_results() -> None:
     text = (ROOT / "README.md").read_text()
     assert text.index("22.5%") < text.index("## The problem")
-    assert len(re.findall(r"TODO", text)) == 2
+    assert len(re.findall(r"TODO", text)) == 1
 
 
 def test_links_between_documents_exist() -> None:

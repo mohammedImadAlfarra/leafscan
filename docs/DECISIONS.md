@@ -257,7 +257,7 @@ Why things are the way they are. The numbers have gaps: records about the workin
 
 ## DEC-018 — D-05: Render free web service instead of Hugging Face Spaces (Phase 11)
 - Decision (2026-12-27): plan the public demo as a **Render free web service built from our Dockerfile**.
-  The demo is not online yet.
+- Update (2026-12-29): the demo is online at <https://leafscan-wwth.onrender.com>.
 - Context: the budget is $0. Hugging Face now says "Gradio and Docker Spaces run on compute and require a paid plan to create"
   (https://huggingface.co/docs/hub/spaces-overview, read 2026-12-27).
 - Render free limits, from its official docs, read 2026-12-27:

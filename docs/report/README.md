@@ -12,7 +12,7 @@ of where the model looked, and runs on a CPU without PyTorch.
 - **ONNX helps, INT8 does not.** The fp32 ONNX file gives the same class as PyTorch on every test image and is 1.93x (1 thread)
   and 2.10x (default threads) faster at p95. INT8 was rejected: no version kept the accuracy, shrank the file and ran faster.
 - **It fits a small server.** Locally, with 512 MB of memory and 0.1 CPU, the container peaked at 305 MiB over 20
-  predictions. It has not been put online yet.
+  predictions. The demo is now [online](https://leafscan-wwth.onrender.com).
 - **There is no "not a leaf" answer.** Any picture gets three of the 38 classes.
 
 ## Sections
@@ -37,7 +37,7 @@ of where the model looked, and runs on a CPU without PyTorch.
 | API p95 of at most 300 ms per image | 16.5 ms (256 px), 150.3 ms (12 megapixels) | yes |
 | Calibration error before and after temperature scaling | 0.0023 before, 0.0015 after | reported |
 | Field check with a clear statement of the limits | 22.5 % top-1 on 40 photos | reported |
-| Public demo | container ready and tested locally | **not yet** |
+| Public demo | [online](https://leafscan-wwth.onrender.com) on Render's free plan | yes |
 
 ## Quality rules
 

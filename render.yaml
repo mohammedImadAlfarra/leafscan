@@ -1,4 +1,5 @@
-# Render Blueprint for the public demo (DEC-018). A plan only: nothing is deployed yet.
+# Render Blueprint for the public demo (DEC-018).
+# The demo is live: https://leafscan-wwth.onrender.com
 # Field names: https://render.com/docs/blueprint-spec
 services:
   - type: web

@@ -7,7 +7,9 @@ fast inference on an ordinary CPU.**
 > photos** it was right only **22.5%** of the time (9 of 40), often with high confidence. It is a study of careful
 > evaluation and CPU serving, **not a diagnosis tool**.
 
-<!-- TODO (live demo): the public link goes here once the demo is hosted. -->
+**Live demo:** [leafscan-wwth.onrender.com](https://leafscan-wwth.onrender.com). The free instance sleeps after fifteen minutes without use,
+so the first load can take a minute or more.
+
 <!-- TODO (demo GIF): a short recording of the demo goes here. -->
 
 ## The problem

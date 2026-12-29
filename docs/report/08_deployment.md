@@ -1,6 +1,8 @@
 # 8. Deployment
 
-Local demo and API: Phase 10 (DEC-017). Container, CI and hosting plan: Phase 11 (DEC-018). Nothing is deployed yet.
+Local demo and API: Phase 10 (DEC-017). Container, CI and hosting plan: Phase 11 (DEC-018).
+The demo is live on Render's free plan: <https://leafscan-wwth.onrender.com>. The instance sleeps after 15 minutes without use, so the
+first load can take a minute or more. The measurements below are from local runs, not from Render.
 
 ## 8.1 What is served
 
