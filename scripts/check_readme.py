@@ -2,7 +2,7 @@
 
 Two checks. (1) Each claim below is rendered from the report files and must appear in
 the text. (2) Every other number must be listed in ``NOT_MEASURED`` (versions, ports, input sizes),
-so a new or edited number without a source fails. Also refuses wording that is not true yet.
+so a new or edited number without a source fails.
 Run with ``make readme-check``.
 """
 
@@ -151,10 +151,9 @@ NOT_MEASURED = [
     r"\b3 files\b",
     r"mohitsingh1804",
 ]
-BANNED = [r"\bdeployed\b"]  # until the demo is online
 
 
-def problems(text: str, expected: list[str], banned: list[str]) -> list[str]:
+def problems(text: str, expected: list[str]) -> list[str]:
     found = [f"not in the text (or changed): {c!r}" for c in expected if c not in text]
     rest = text
     for claim in sorted(expected, key=len, reverse=True):
@@ -167,13 +166,12 @@ def problems(text: str, expected: list[str], banned: list[str]) -> list[str]:
             f"number without a source: {x!r} in {line.strip()!r}"
             for x in re.findall(r"\d[\d.,]*", line)
         ]
-    found += [f"wording not allowed: {b!r}" for b in banned if re.search(b, text, re.I)]
     return found
 
 
 def check() -> list[str]:
     text = (ROOT / "README.md").read_text()
-    out = [f"README.md: {p}" for p in problems(text, claims(), BANNED)]
+    out = [f"README.md: {p}" for p in problems(text, claims())]
     for target in re.findall(r"\]\((?!https?:)([^)#]+)\)", text):
         if not (ROOT / target).exists():
             out.append(f"README.md: broken link {target}")

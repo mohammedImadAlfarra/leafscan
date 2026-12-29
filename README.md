@@ -10,7 +10,9 @@ fast inference on an ordinary CPU.**
 **Live demo:** [leafscan-wwth.onrender.com](https://leafscan-wwth.onrender.com). The free instance sleeps after fifteen minutes without use,
 so the first load can take a minute or more.
 
-<!-- TODO (demo GIF): a short recording of the demo goes here. -->
+![LeafScan demo: a tomato leaf photo is uploaded, the top answer is Tomato Late blight, and a heat map shows where the model looked](docs/demo.gif)
+
+*The live demo with a lab photo from the PlantVillage test split; waiting time is cut. Field photos are much harder (see below).*
 
 ## The problem
 

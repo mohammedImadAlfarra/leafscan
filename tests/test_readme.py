@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from check_readme import BANNED, check, claims, problems  # noqa: E402
+from check_readme import check, claims, problems  # noqa: E402
 
 
 def test_qr08_01_readme_numbers_match_reports() -> None:
@@ -19,15 +19,14 @@ def test_qr08_01_readme_numbers_match_reports() -> None:
 def test_qr08_01_a_changed_or_new_number_is_caught() -> None:
     readme = claims()
     text = (ROOT / "README.md").read_text()
-    assert any("22.5%" in p for p in problems(text.replace("22.5%", "25.5%"), readme, []))
-    assert problems(text + "\nIt handles 900 requests per second.", readme, [])
-    assert problems(text + "\nNow deployed.", readme, BANNED)
+    assert any("22.5%" in p for p in problems(text.replace("22.5%", "25.5%"), readme))
+    assert problems(text + "\nIt handles 900 requests per second.", readme)
 
 
 def test_qr08_field_result_is_shown_before_the_results() -> None:
     text = (ROOT / "README.md").read_text()
     assert text.index("22.5%") < text.index("## The problem")
-    assert len(re.findall(r"TODO", text)) == 1
+    assert len(re.findall(r"TODO", text)) == 0
 
 
 def test_links_between_documents_exist() -> None:
